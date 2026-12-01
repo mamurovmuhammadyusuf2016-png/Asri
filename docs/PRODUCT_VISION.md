@@ -1,243 +1,258 @@
-# Asri — Product Plan (in simple English)
+# Asri — Product Plan (simple English)
 
-> **Asri** (عصري) means "modern". We learn Arabic in a modern way.
-> This document is about **what the student sees and does** in Asri.
-> The business plan (sponsors, prices, marketing, team) is in [`PLAN.md`](./PLAN.md).
-
----
-
-## 1. The big idea
-
-Many Arabic apps are like old school books on a screen. Others copy Duolingo.
-Asri will be different. It will feel like **a game**:
-
-- You **level up**.
-- You **get ranks**.
-- You **play against other people**.
-- You **prepare for real exams** (CEFR and others).
-
-**In one sentence:** *Asri is a game where you learn Arabic, level up, and get ready for real exams.*
-
-### Our 5 rules
-1. **Made for Arabic.** Every feature uses something special about Arabic (roots, letter shapes, vowel marks, sounds).
-2. **Fun and competitive.** Ranks, 1v1 games, teams, seasons.
-3. **Show, don't tell.** We explain with animation first and text second.
-4. **Short lessons.** Every lesson takes about 2–5 minutes.
-5. **"You already know a lot."** Many Uzbek words come from Arabic. We start from there.
+> **Asri** (عصري) means "modern".
+> Asri is a **serious, clean AI platform** for Arabic exams and Arabic study. It is **not a game**.
+> Our model is **GoPrep.gg** (IELTS) and **CEFR.gg** (CEFR English), but Asri is for **Arabic**.
+> The business plan is in [`PLAN.md`](./PLAN.md). Where the two plans are different (for example XP, leagues, or game ideas), **this plan is the newer one**.
 
 ---
 
-## 2. The 3 main parts of Asri
+## 1. What we learned from GoPrep.gg and CEFR.gg
 
-| Part | What it is | For who |
+These sites are **not games**. They are **exam preparation platforms** with AI.
+
+| What they do | GoPrep.gg (IELTS) | CEFR.gg (CEFR English, Uzbekistan) |
 |---|---|---|
-| 🐪 **Learn** | The course: from the alphabet to good Arabic (A0 → C1) | Everyone |
-| 🎯 **Exam Prep** | Practice tests for CEFR and other Arabic exams | Students who need a certificate |
-| ⚔️ **Play** | Ranks, 1v1 games, teams, seasons | Everyone (keeps people coming back) |
+| Main promise | "Hit your target IELTS score on the first try" | "Get your target level on the first try" |
+| Start | A short quiz → a personal plan | 60-second analysis of weak skills → a plan |
+| Daily plan | Yes ("Plan") | Yes (the mascot "Tilly" gives daily tasks) |
+| Mock exams | 4 parts, real format, timer | 4 parts, real format, timer, answer explanations |
+| AI Writing check | Yes, score + feedback | Yes, official rubric, corrections line by line, in about 1 minute |
+| AI Speaking check | Yes | Yes (pronunciation, fluency, grammar) |
+| AI tutor | "Preppy AI" | "AI coach", 24/7 |
+| Vocabulary | Yes | "Vocabulary lab" with spaced repetition |
+| Statistics | Yes | Yes, plus "your estimated level" |
+| Explanations | 7 interface languages | **In Uzbek** |
+| Free tools | Score calculator, topic generators, and others | — |
+| Money | Subscription | 2 weeks / 1 month / 3 months, paid in UZS with Click or Payme |
+| Special offer | **Money-back guarantee** with clear rules | **Money-back guarantee** with clear rules |
+| Style | Clean, serious, long landing page, lots of reviews | Clean, serious, simple, a few emojis |
+
+**What makes them work:**
+1. **One clear goal:** pass the exam and get the certificate.
+2. **AI checks Writing and Speaking fast.** A human teacher is slow and expensive.
+3. **A daily plan.** The student always knows what to do today.
+4. **Trust:** a guarantee, real results, reviews, and the official exam format.
+5. **Local:** local language, local prices, local payment.
+
+**Nobody does this for Arabic yet.** That is Asri's chance.
 
 ---
 
-## 3. Exam Prep 🎯 (CEFR and other exams)
+## 2. What Asri is
 
-This part is very important. Many students learn Arabic because they need a **certificate**.
+**In one sentence:**
+*Asri is an AI platform that prepares you for Arabic exams (CEFR and others) and teaches Arabic from zero, with explanations in Uzbek.*
 
-### 3.1 Which exams?
-- **CEFR Arabic** (levels A1, A2, B1, B2, C1). In Uzbekistan this is the **national certificate** in Arabic.
-- **University entrance tests** in Arabic.
-- **International Arabic tests** (for example, tests for universities in Saudi Arabia, Egypt, Turkey, and others).
+### Asri has 2 parts
 
-> ⚠️ Before we make questions, we must check the **official format** of each exam (parts, time, points). Teachers from the partner Academy will help.
-
-We start with **one exam** (CEFR Arabic). Later we add more.
-
-### 3.2 What the student can do
-
-**📝 Full mock tests**
-- Same parts, same time, same rules as the real exam.
-- A timer, like the real exam.
-- At the end: **your level** (for example "B1") and your points for each part.
-
-**🧩 Practice by skill**
-The exam has 4 skills. Asri trains each one:
-
-| Skill | How we practice | How we check |
+| Part | For who | What it does |
 |---|---|---|
-| 📖 Reading | Texts + questions | Automatic |
-| 🎧 Listening | Audio + questions | Automatic |
-| ✍️ Writing | Write a letter or essay | **AI checks it** using the exam rules and gives tips. A teacher can also check it (paid option). |
-| 🗣️ Speaking | Record your answer | **AI listens** and scores pronunciation, grammar, words. A teacher can also check it. |
+| 🎯 **Exam Prep** (main part) | People who need a certificate (B1, B2, C1) | Mock exams, AI checks Writing and Speaking, daily plan, statistics |
+| 📚 **Arabic from Zero** | People who can't read Arabic yet | Alphabet, reading, basic grammar, **animated video lessons**. It brings them to the level where they can start Exam Prep. |
 
-**📒 Mistake notebook**
-Every wrong answer goes here. Asri repeats these questions until you get them right.
-
-**📈 Score prediction**
-"If the exam were today, you would get about **B1**." The number changes as you practice.
-
-**🗓️ Study plan**
-You write your **exam date**. Asri makes a plan for every day until the exam.
-Example: "32 days left. Today: 1 listening test + 10 new words."
-
-**🏆 Exam leagues**
-Students who prepare for the same exam compete each week. This is more fun than studying alone.
-
-**🎟️ Result card**
-After a mock test you get a nice card with your level. You can share it on Instagram or Telegram.
+**Why "Arabic from Zero" is important:** CEFR.gg students already know some English from school. Many Arabic students **can't read Arabic at all**. So Asri must teach the alphabet first. CEFR.gg and GoPrep.gg don't need to do this, and it makes Asri different.
 
 ---
 
-## 4. Special features (why Asri is unique)
+## 3. Exams
 
-### 4.1 🌳 Root Tree
-In Arabic, most words come from a **root of 3 letters**.
-Example: the root **ك-ت-ب** (k-t-b) is about "writing":
-- كِتَاب *kitāb* = book
-- مَكْتَب *maktab* = office / desk
-- كَاتِب *kātib* = writer
+1. **CEFR Arabic / National Certificate in Arabic (Uzbekistan).** This is the **first exam**.
+2. Later: university entrance tests in Arabic.
+3. Later: international Arabic tests (for example, for universities in Saudi Arabia, Egypt, Turkey).
 
-In Asri, every root is a **star**. When you learn a root, new words light up around it.
-Your Root Tree shows how much you know: "I know 214 roots!"
-
-### 4.2 🔤 Shapeshifter Letters
-Arabic letters change shape. The shape depends on where the letter is in the word (start, middle, end).
-- **Animation:** you see the letter change and connect to other letters.
-- **Tracing:** you draw the letter with your finger. Asri checks if you draw it the right way.
-- **Mini-game:** find the 6 letters that do not connect to the next letter (ا د ذ ر ز و).
-
-### 4.3 🗣️ Sound Lab
-Some Arabic sounds are hard for us: ع ح ق ض ظ ط ص غ خ.
-- An **animation of the mouth and throat** shows where the sound comes from.
-- You **record your voice** and compare it with a native speaker. You get a score.
-- **Sound battles:** you hear a sound and choose the right letter fast (for example سَ or صَ).
-
-### 4.4 👓 Vowel marks that disappear (Harakat Fade)
-Arabic has small vowel marks (harakat), like ـَ ـِ ـُ.
-- Beginners see all the marks.
-- When you get better, the marks **slowly disappear**.
-- In the end, you can read without them, like a native speaker.
-
-### 4.5 🐪 Caravan Road (story)
-The course is a **trip on a map**:
-**Samarkand → Bukhara → Merv → Baghdad → Damascus → Cairo → Fez**
-- Each city is one level.
-- Each city has a short story and characters.
-- Famous people from history (al-Bukhari, Ibn Sina, al-Khwarizmi) appear in the stories.
-
-### 4.6 🌉 "You already speak Arabic"
-At the start, Asri shows Uzbek words that come from Arabic:
-*kitob, maktab, ilm, vaqt, dunyo, hayot, sabr, fikr, adolat…*
-Then it says: **"You already know about 300 Arabic words! Now let's learn to read them."**
-New users feel happy and confident from the first minute.
-
-### 4.7 ⚔️ 1v1 games and ranks
-- **1v1 games** (60–90 seconds) against a real person: words, listening, letters, roots.
-- **Ranks** use Arabic words:
-  `حرف Letter → كلمة Word → جملة Sentence → فقرة Paragraph → نص Text → بلاغة Eloquence`
-  The top 100 players get the title **"Ustoz"**.
-- **Seasons** of 6–8 weeks (for example a Ramadan season).
-- **Halaqa (teams):** classes and study groups play against each other.
-
-### 4.8 🤖 Talk with AI characters
-You can talk or chat with characters from the story: a taxi driver in Cairo, a book seller in Damascus.
-They speak **Modern Standard Arabic** first. If you make a mistake, they explain it in your language.
-Later we can add dialects (Egyptian, Gulf, and others).
-
-### 4.9 📜 Daily Decode
-Every day there is one short real text: a proverb, a line of a poem, a news title (or an ayah/hadith, if the student wants).
-You read it word by word. It takes 2 minutes and keeps your **streak** (days in a row).
+> ⚠️ Before we write any questions, we must get the **official format** (parts, time, points, Writing and Speaking rules) from the official source (uzbmb.uz) and check it with Arabic teachers.
 
 ---
 
-## 5. Animation videos 🎬
+## 4. Main features
 
-### 5.1 Small animations inside lessons
-- Letters change shape.
-- Mouth and throat for sounds.
-- A root "grows" into words.
-- Sentence parts snap together like blocks.
+### 4.1 Start: level check (about 5 minutes)
+- The student answers a few questions: goal, exam date, target level.
+- A short test finds the **current level** and the **weak skills**.
+- Result: "Your level is about A2. Your weak skills are Listening and Writing."
+- **If the student can't read Arabic**, Asri sends them to "Arabic from Zero" first.
 
-We make them with **Rive** or **Lottie**. These files are small and fast, and you can tap them.
+### 4.2 Daily plan
+- Asri makes a plan for **every day until the exam date**.
+- Example: "Today: 1 Listening part + 1 Writing task + 15 words. About 40 minutes."
+- More tasks go to the weak skills.
+- A simple checklist shows what is done.
 
-### 5.2 Short videos (1–2 minutes)
-A video series with a **mascot**. Idea: a young falcon named **"Saqr"** (صقر = falcon). We will choose the final mascot later.
-We also cut the same videos for **TikTok, Instagram Reels, and YouTube Shorts**. So they help with marketing too.
+### 4.3 Mock exams
+- **Reading, Listening, Writing, Speaking**, in the real exam format.
+- Real timer, like the real exam.
+- **Exam mode:** no hints, no pause.
+- After the test: score for each part, the estimated level, and an **explanation for every answer in Uzbek**.
 
-**Season 1 — 12 videos for beginners:**
+### 4.4 AI Writing check
+- The student writes a letter or essay in Arabic.
+- **Arabic keyboard** on the site, so they don't need to install one.
+- In about 1 minute, AI gives:
+  - a score based on the **official rules (rubric)**
+  - mistakes marked **line by line** (spelling, grammar, words)
+  - a better version of the text
+  - explanations **in Uzbek**
+
+### 4.5 AI Speaking check
+- The student answers by voice.
+- AI gives a score for **pronunciation, fluency, grammar, and words**.
+- **Special for Arabic:** AI shows the hard sounds the student said wrong (ع ح ق ض ص ط ظ غ خ) and shows a short animation of how to make each sound.
+
+### 4.6 AI tutor (24/7)
+- A chat where the student can ask: "Why is this word like this?", "What does this sentence mean?", "Check my sentence."
+- Answers in Uzbek, with Arabic examples.
+
+### 4.7 Vocabulary lab
+- Words come from the texts and audio the student already studied.
+- **Spaced repetition:** Asri repeats each word just before you forget it.
+- Every word has **audio**, **harakat** (vowel marks), and its **root**. Example: كِتَاب (book) → root ك-ت-ب.
+
+### 4.8 Statistics
+- Score history for each of the 4 skills.
+- **Estimated level today:** "If the exam were today: about B1."
+- How many days are left, and how much of the plan is done.
+
+### 4.9 Arabic tools (Asri's special help)
+These tools help with Arabic in every part of the platform:
+- **Harakat on/off:** show or hide the vowel marks in any text.
+- **Tap a word:** see its meaning, audio, root, and grammar.
+- **Arabic keyboard** on the site.
+- **Slow audio:** listen at 0.75× speed when practicing (not in exam mode).
+
+### 4.10 Free tools (to bring new users)
+Free, no payment needed. They help with Google search and social media:
+- Free Arabic level test
+- CEFR Arabic score calculator
+- Writing topic generator, Speaking topic generator
+- Arabic keyboard online
+- Add harakat to a text (AI)
+- Guides: "How the CEFR Arabic exam works", "How to write a B1 letter in Arabic"…
+
+---
+
+## 5. Arabic from Zero + animated videos 🎬
+
+For students who can't read Arabic yet.
+
+### 5.1 Course
+1. The alphabet: 28 letters and their shapes
+2. Harakat (short vowels) and long vowels
+3. Reading syllables, then words, then short sentences
+4. First 500 words
+5. Basic grammar
+6. Then a level test leads into **Exam Prep**
+
+### 5.2 Animated video lessons (2–5 minutes)
+Clean, calm, and clear, **like a good teacher on a whiteboard**, not a cartoon game.
+- Arabic text and letters move on the screen.
+- A voice explains in **Uzbek** (later Russian).
+- The student can pause and replay. A short practice comes after each video.
+
+**First 12 videos:**
 
 | # | Topic |
 |---|---|
-| 1 | Why does Arabic go from right to left? |
+| 1 | Arabic is written right to left |
 | 2 | 28 letters, but only about 17 shapes |
-| 3 | Letters that change shape |
-| 4 | 6 letters that don't connect |
-| 5 | Harakat: the small vowels |
-| 6 | Sun letters and Moon letters (ال) |
-| 7 | Sounds from the throat (ع ح) |
-| 8 | Heavy and light letters (ص and س) |
-| 9 | Roots: the secret of Arabic |
-| 10 | Patterns: "word factories" |
-| 11 | Arabic words you already know |
+| 3 | How letters change shape in a word |
+| 4 | 6 letters that don't connect (ا د ذ ر ز و) |
+| 5 | Harakat: the short vowels |
+| 6 | Long vowels (ا و ي) |
+| 7 | Sukun and shadda |
+| 8 | Sun letters and moon letters (ال) |
+| 9 | Throat sounds (ع ح) |
+| 10 | Heavy and light letters (ص and س) |
+| 11 | Roots: how Arabic words are made |
 | 12 | Your first sentence |
 
-**Season 2 (grammar):** masculine and feminine, "two of something" (dual), plurals, verb forms, word endings.
-**Exam season:** "How the CEFR Arabic exam works", "5 tips for the listening part", "How to write a B1 letter", and more.
+**Exam videos** (for Exam Prep):
+- How the CEFR Arabic exam works (all 4 parts)
+- Tips for each part: Reading, Listening, Writing, Speaking
+- How to write a letter and an essay for B1 / B2
+- Common mistakes of Uzbek students in Arabic
 
-### 5.3 How we make a video
-1. **Write the script.** An Arabic teacher checks it.
-2. **Draw the storyboard** (pictures of each scene).
-3. **Record the voice** (Arabic + Uzbek/Russian).
-4. **Animate it.**
-5. **Check it again** for correct Arabic and respect for culture and religion.
-6. **Publish** in the app and on social media.
+We also post short versions on **Instagram, TikTok, YouTube, and Telegram** to find new students.
 
-Goal: **1 new video every week.**
+### 5.3 How we make one video
+1. Write the script. An Arabic teacher checks it.
+2. Record the voice.
+3. Animate it (After Effects or a simple code-based animation for letters).
+4. Check it again: correct Arabic and respect for culture and religion.
+5. Publish it on the platform and on social media.
 
----
-
-## 6. Design (how it looks)
-
-- **Dark mode first** (like a game). Light mode too.
-- **Colors:** dark blue (night), **gold** (like old books), **turquoise** (like Samarkand tiles) for correct answers.
-- **Fonts:** a modern font for the menus, a beautiful Arabic font (Noto Naskh Arabic or Amiri), and a Kufic font for titles and ranks.
-- **Patterns:** Islamic geometric patterns in the background, and stars for the Root Tree.
-- **Sounds:** nice clicks and a short oud sound when you level up.
+Goal: **1–2 videos every week.**
 
 ---
 
-## 7. Main screens
+## 6. Design
 
-1. **Home page (website):** animated Root Tree, a "Check your level" button, and "How many Arabic words do you know?"
-2. **Start:** your language → your goal (reading, Quran, speaking, **exam**, travel) → "You already know 300 words" → level test.
-3. **Map:** your city on the Caravan Road, today's tasks, streak, rank.
-4. **Lesson:** animation → practice → reward.
-5. **Exam Prep:** choose exam → mock test / practice by skill / mistake notebook / study plan / score prediction.
-6. **Root Tree.**
-7. **Sound Lab.**
-8. **1v1 arena.**
-9. **Leaderboards and teams.**
-10. **Profile:** rank, level, Root Tree, stats, share card.
-11. **Teacher page** (for the Academy): classes, homework, student progress.
+- **Clean and serious**, like GoPrep.gg and CEFR.gg. No game elements (no XP, no leagues, no 1v1 battles).
+- Light background, one main color (proposal: **deep green or dark blue**), and a gold color for small details.
+- Fonts: a modern font for the interface; **Noto Naskh Arabic** or **Amiri** for Arabic text (easy to read, with clear harakat).
+- Works well on **phones** (most students use phones).
+- Interface language: **Uzbek first**, later Russian and English.
 
 ---
 
-## 8. What we build first
+## 7. Website pages
 
-| Step | What we build | Why |
+**Public pages:**
+1. **Home page:** promise ("Get your target Arabic level on the first try"), what's inside, the A1 → C1 path, reviews, guarantee (later), FAQ, "Start" button
+2. **Pricing**
+3. **Free tools**
+4. **Guides** (articles)
+5. **Guarantee** (when we are ready)
+
+**Inside the platform:**
+1. **Dashboard:** today's plan, days until the exam, estimated level
+2. **Mock exams**
+3. **Writing** (AI check)
+4. **Speaking** (AI check)
+5. **AI tutor**
+6. **Vocabulary**
+7. **Video lessons / Arabic from Zero**
+8. **Statistics**
+9. **Profile and subscription**
+10. **Teacher page** (later, for the partner Academy): student list, progress, homework
+
+---
+
+## 8. Money
+
+- **Subscription** like CEFR.gg: for example **2 weeks / 1 month / 3 months**. The 3-month plan is the cheapest per month.
+- Payment: **Click, Payme, Uzum**, and bank cards.
+- **Free:** level test, free tools, the first alphabet lessons.
+- **Money-back guarantee:** a great idea, but only **after** we know our AI scores are accurate for Arabic (after about 6 months and real student results).
+- We set the final prices after we talk with 30–50 students.
+
+---
+
+## 9. What we build first
+
+| Step | What we build | Time |
 |---|---|---|
-| **0. Prototype** (2–3 weeks) | Website home page + "You already know 300 words" + alphabet with letter animations | People see the "wow" right away. Good to show sponsors. |
-| **1. First version** (2–3 months) | Accounts, beginner course (Samarkand + Bukhara), Root Tree, vowel marks that disappear, word cards, streaks, **level test**, **CEFR Arabic Exam Prep v1** (reading + listening mock tests, mistake notebook), first 6 videos | A beginner can start from zero, and exam students can already practice |
-| **2. Social + more exam** | 1v1 games, leagues, teams, teacher page, **writing and speaking practice with AI**, study plan, score prediction | People come back every day |
-| **3. Voice and AI** | Sound Lab with scores, AI characters | Very special features, but they need more work |
-| **4. Grow** | Phone apps (iOS, Android), Telegram Mini App, levels up to C1, **more exams**, dialects | More users |
+| **0. Prototype** | Home page + free level test + 1–2 animated alphabet lessons | 2–3 weeks |
+| **1. First version** | Sign up, daily plan, **Reading + Listening mock exams**, explanations in Uzbek, vocabulary lab, statistics, payment, "Arabic from Zero" (first part) | 2–3 months |
+| **2. AI version** | **AI Writing check**, **AI Speaking check**, AI tutor, estimated level | +1–2 months |
+| **3. Grow** | More exams, Telegram Mini App, phone apps, teacher page, money-back guarantee | Later |
 
-**Technology (short):** Next.js + Tailwind (website, works on phones, supports right-to-left), Supabase (users, database, files), Rive/Lottie (animations), speech tools for the Sound Lab and the speaking test, live connection (WebSockets) for 1v1 games. More details are in `PLAN.md`, part 6.
+**Technology (short):** Next.js + Tailwind (website, works on phones, supports right-to-left text), Supabase (users, database, files), an AI model for Writing and the tutor, speech recognition for Speaking, Click/Payme for payment.
 
 ---
 
-## 9. Questions for you
+## 10. Very important
 
-1. **Which language for the app menus** at the start? Uzbek, Russian, English, or more than one?
-2. **Who are the main students?** Beginners, Quran readers, exam students, or all?
-3. **Which Arabic?** Only Modern Standard Arabic at the start (our advice), and dialects later?
-4. **Which exams are most important?** Is the Uzbek national CEFR certificate number one?
-5. **Mascot:** falcon, baby camel, or something else?
-6. **Team and money:** who will code, and who will make the animations?
+- **Questions must be ours.** We must not copy questions from official exams, books, or other sites. Teachers write new questions in the real exam format.
+- **AI must be checked.** For the first months, teachers also check some AI scores to make sure the AI is fair and correct.
+- **Our own design.** We learn *ideas* from GoPrep.gg and CEFR.gg, but our design, texts, and content are our own.
+
+---
+
+## 11. Questions for you
+
+1. Is the first exam the **Uzbek national certificate (CEFR) in Arabic**?
+2. Interface in **Uzbek first**? Do you want Russian at the start too?
+3. Do you have Arabic teachers who can write questions and check the AI?
+4. Do you want a mascot (like "Tilly" on CEFR.gg) or no mascot?
+5. What should the main color be: green, dark blue, or something else?
