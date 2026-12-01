@@ -190,7 +190,48 @@ The interface comes in **7 languages**: English, Russian, **Uzbek**, Arabic, Tur
 
 ---
 
-## 14. Main lessons for Asri
+## 14. How GoPrep teaches (the method)
+
+> I could not see inside the paid platform. This part comes from their public pages, guides, and the App Store description.
+
+### The big secret: GoPrep does not teach English from zero
+Its students **already know English** (usually around level 5.5 in IELTS). They don't need lessons like "this is the present tense". They need to **turn the English they already know into a higher score**. So GoPrep teaches **mostly through practice and feedback**, not through long lessons or videos.
+
+### The teaching loop
+```
+1. TEST     → find your level and your weakest skill
+2. PLAN     → the plan counts back from your exam date; your weakest skill comes first
+3. PRACTICE → mock tests, essays, speaking answers
+4. FEEDBACK → AI checks you in seconds and shows your top mistakes
+5. FIX      → you practice exactly those mistakes
+6. REPEAT   → every day until the exam
+```
+The student learns **by doing the exam many times** and fixing a few mistakes each time.
+
+### The 4 ways they teach
+1. **The plan decides for you.** "A plan instead of guesswork." It "puts first whatever pulls your band down the most." A student wrote: "I'd just open the app and do what it said."
+2. **Fast AI feedback.** Writing gets scores on the 4 official criteria, grammar corrections, and better words. The AI gives **only up to 3 main fixes** for each essay, so the student is not overwhelmed. Their phrase: "Feedback straight away… without waiting for a lesson."
+3. **Preppy guides you and doesn't give answers.** For Reading and Listening mistakes, Preppy "guides you toward the answer instead of just giving it away." The student finds the answer, so they remember it. The guides also say "Write your answer first" before showing the answer.
+4. **Strategy guides with clear steps.** Example "Matching Headings, 5 steps": cross out the example → read the paragraph → write your own heading → compare with the options → cross out and move on. Each guide has a practice text, the answers, and an explanation of **why a wrong answer looks right**. The guides also use their own data, for example "59% of matching headings answers scored 0".
+
+### Strict scoring
+Their AI says it scores **about 0.6 lower** than the real exam. Students find their weak points at home, and they feel happy after the real exam.
+
+---
+
+## 15. Why so many people pay
+
+1. **The exam is important and expensive.** IELTS costs about **2,665,000 so'm** in Uzbekistan. A subscription is cheap compared to failing and paying again.
+2. **A teacher is slow and expensive.** A teacher checks an essay in days. The AI does it in **seconds**, at any time.
+3. **No thinking needed.** The plan says what to do today. People like this.
+4. **They can see their progress.** Score predictions and statistics show their level going up, so they keep paying.
+5. **No risk.** A 14-day refund + the score guarantee.
+6. **Trust.** Certificates, reviews, famous universities, official IDP partner.
+7. **They are everywhere.** Short videos with millions of views, bloggers, 82 Google articles, free tools.
+
+---
+
+## 16. Main lessons for Asri
 
 1. **One clear promise:** "Get your Arabic level on the first try."
 2. **A short quiz at the start** gives a **personal plan**. This is the key step that brings people in.
