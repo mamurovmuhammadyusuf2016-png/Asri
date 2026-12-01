@@ -1,17 +1,15 @@
 // Asri — welcome form server
 // Serves the welcome page and saves answers.
-// Storage: PostgreSQL if DATABASE_URL is set, otherwise a local JSON-lines file
-// (on Render's free plan a local file is temporary and is lost on restart).
+// Storage: PostgreSQL (e.g. Neon) if DATABASE_URL is set.
+// Without DATABASE_URL the site runs in TEST MODE: answers are checked but NOT saved.
 
 const express = require('express');
 const path = require('path');
-const fs = require('fs');
 const crypto = require('crypto');
 
 const PORT = process.env.PORT || 10000;
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
 const DATABASE_URL = process.env.DATABASE_URL || '';
-const DATA_FILE = process.env.DATA_FILE || path.join(__dirname, 'data', 'applications.jsonl');
 
 const app = express();
 app.disable('x-powered-by');
@@ -36,8 +34,7 @@ async function initStorage() {
       )`);
     console.log('Storage: PostgreSQL');
   } else {
-    fs.mkdirSync(path.dirname(DATA_FILE), { recursive: true });
-    console.log('Storage: local file (temporary on Render free plan):', DATA_FILE);
+    console.log('TEST MODE: no DATABASE_URL, answers are not saved');
   }
 }
 
@@ -48,9 +45,8 @@ async function saveApplication(record) {
       record.createdAt,
       record,
     ]);
-  } else {
-    await fs.promises.appendFile(DATA_FILE, JSON.stringify(record) + '\n', 'utf8');
   }
+  // test mode: nothing is saved
 }
 
 async function listApplications() {
@@ -58,19 +54,7 @@ async function listApplications() {
     const { rows } = await pool.query('SELECT data FROM applications ORDER BY created_at DESC LIMIT 5000');
     return rows.map((r) => r.data);
   }
-  try {
-    const text = await fs.promises.readFile(DATA_FILE, 'utf8');
-    return text
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => {
-        try { return JSON.parse(line); } catch { return null; }
-      })
-      .filter(Boolean)
-      .reverse();
-  } catch {
-    return [];
-  }
+  return [];
 }
 
 // ---------- Validation ----------
@@ -234,7 +218,7 @@ table{border-collapse:collapse;width:100%;min-width:1200px}th,td{padding:8px 10p
 th{background:#eef4f2;font-weight:600;position:sticky;top:0}
 </style></head><body>
 <h1>Asri · Applications (${rows.length})</h1>
-<p>Storage: ${pool ? 'PostgreSQL database' : 'temporary file (lost on restart — connect a database)'} · <a href="/admin.csv?key=${key}">Download CSV</a></p>
+<p>Storage: ${pool ? 'PostgreSQL database' : 'TEST MODE — answers are not saved. Add DATABASE_URL (Neon) in Render to start saving.'} · <a href="/admin.csv?key=${key}">Download CSV</a></p>
 <div class="wrap"><table><thead><tr>${COLUMNS.map(([, h]) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
 <tbody>${rows.map((r) => `<tr>${COLUMNS.map(([k]) => `<td>${esc(cell(r, k))}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${COLUMNS.length}">No applications yet.</td></tr>`}</tbody></table></div>
 </body></html>`);
