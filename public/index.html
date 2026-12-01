@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Asri — Tanishuv</title>
+  <meta name="description" content="Asri — arab tilini zamonaviy usulda o‘rganing va imtihonga tayyorlaning.">
+  <meta name="theme-color" content="#0F5C4D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@500;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F5C4D'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23E0B23A' font-family='serif'%3E%D8%B9%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/" aria-label="Asri">
+        <span class="brand-mark" aria-hidden="true">ع</span>
+        <span class="brand-text">asri</span>
+        <span class="brand-ar" lang="ar" dir="rtl">عصري</span>
+      </a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="uz" class="lang-btn">UZ</button>
+        <button type="button" data-lang="en" class="lang-btn">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="progress" id="progress" aria-hidden="true">
+      <div class="progress-bar"><span id="progressFill"></span></div>
+      <p class="progress-label" id="progressLabel"></p>
+    </div>
+
+    <section class="card" id="card" aria-live="polite">
+      <noscript><p>Please enable JavaScript to use this form.</p></noscript>
+    </section>
+
+    <aside class="loop" id="loop" aria-label="Asri Method"></aside>
+  </main>
+
+  <footer class="foot">
+    <p id="footText"></p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
