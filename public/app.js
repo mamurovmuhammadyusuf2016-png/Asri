@@ -458,11 +458,10 @@
       const json = await res.json().catch(() => ({}));
       if (res.status === 429) throw new Error(L.errTooMany);
       if (!res.ok || !json.ok) throw new Error(L.errNetwork);
-      result = json;
       clearDraft();
+      window.location.assign(`/plan/${json.id}`); // keep the "Sending…" button until the plan page opens
     } catch (err) {
       formError = err.message || L.errNetwork;
-    } finally {
       sending = false;
       render(true);
       window.scrollTo({ top: 0, behavior: 'smooth' });
