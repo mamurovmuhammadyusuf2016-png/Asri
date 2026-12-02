@@ -6,7 +6,7 @@
 const express = require('express');
 const path = require('path');
 const crypto = require('crypto');
-const { makePlan, buildRulePlan } = require('./plan');
+const { makePlan, buildRulePlan, aiStatus } = require('./plan');
 
 const PORT = process.env.PORT || 10000;
 const ADMIN_KEY = process.env.ADMIN_KEY || '';
@@ -353,7 +353,7 @@ table{border-collapse:collapse;width:100%;min-width:1200px}th,td{padding:8px 10p
 th{background:#eef4f2;font-weight:600;position:sticky;top:0}
 </style></head><body>
 <h1>Asri · Applications (${rows.length})</h1>
-<p>AI plans: ${process.env.ANTHROPIC_API_KEY ? 'on' : 'off (rule-based plans) — add ANTHROPIC_API_KEY in Render'} · Storage: ${pool ? 'PostgreSQL database' : 'TEST MODE — answers are kept in memory only. Add DATABASE_URL (Neon) in Render to save them.'} · <a href="/admin.csv?key=${key}">Download CSV</a></p>
+<p>AI plans: ${esc(aiStatus())} · Storage: ${pool ? 'PostgreSQL database' : 'TEST MODE — answers are kept in memory only. Add DATABASE_URL (Neon) in Render to save them.'} · <a href="/admin.csv?key=${key}">Download CSV</a></p>
 <div class="wrap"><table><thead><tr>${COLUMNS.map(([, h]) => `<th>${esc(h)}</th>`).join('')}</tr></thead>
 <tbody>${rows.map((r) => `<tr>${COLUMNS.map(([k]) => k === 'planStatus'
   ? `<td>${esc(cell(r, k))}<br><a href="/plan/${esc(r.id)}" target="_blank" rel="noopener">open</a>

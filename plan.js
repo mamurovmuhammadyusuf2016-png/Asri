@@ -1,6 +1,7 @@
 // Asri — personal study plan
-// 1) AI plan with Claude (when ANTHROPIC_API_KEY is set)
-// 2) Rule-based plan (fallback: no key, AI error, or timeout)
+// 1) AI plan with Gemini (GEMINI_API_KEY) — models tried in order from GEMINI_MODELS
+//    (or Claude, if only ANTHROPIC_API_KEY is set)
+// 2) Rule-based plan (fallback: no key, AI error, busy model, or timeout)
 // Both return the same shape (PlanSchema).
 
 const { z } = require('zod');
@@ -81,7 +82,7 @@ THE ASRI METHOD
 HOW TO WRITE THE PLAN
 - Start exactly at the starting point given in "facts.startStep" (letters, reading, a1, exam, or test = the student first takes the Asri level test). Do not skip it.
 - Each day of weekOne: the task minutes must add up to facts.dailyMinutes (±2). 2-4 tasks per day. Day 7 is a lighter review day.
-- Tasks must be concrete and small, e.g. "Watch: the letters ا ب ت ث (3 min)", not "Study Arabic".
+- Tasks must be concrete and small, e.g. "Watch: the letters ا ب ت ث", not "Study Arabic". Put the time only in "minutes", never inside the title.
 - Write Arabic examples with full harakat. Use only correct Arabic.
 - Fit the student's goals: Quran reading → strong reading and tajwid-ready pronunciation basics (do not give religious rulings); speaking → more listening, shadowing and speaking; exam → the exam skills and mock tests.
 - If the student has an exam, place phases so they fit before the exam (facts.weeksUntilExam). If time is too short for the target, say so kindly in "why" and focus on what gives the most points.
@@ -134,6 +135,93 @@ async function generateAiPlan(profile) {
   const plan = response.parsed_output;
   if (!plan) throw new Error('AI answer did not match the plan format');
   return { plan, model: response.model };
+}
+
+
+// ---------------- Gemini ----------------
+
+const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
+
+function geminiModels() {
+  const list = (process.env.GEMINI_MODELS || process.env.GEMINI_MODEL || 'gemini-flash-latest,gemini-flash-lite-latest')
+    .split(',')
+    .map((m) => m.trim())
+    .filter((m) => /^[a-z0-9.\-]+$/i.test(m));
+  return list.length ? list : ['gemini-flash-latest'];
+}
+
+let planJsonSchema = null;
+function getPlanJsonSchema() {
+  if (!planJsonSchema) {
+    planJsonSchema = z.toJSONSchema(PlanSchema);
+    delete planJsonSchema.$schema;
+  }
+  return planJsonSchema;
+}
+
+function userMessage(profile) {
+  const f = facts(profile);
+  const student = {
+    firstName: profile.firstName,
+    ageGroup: profile.ageGroup,
+    readArabic: profile.readArabic,
+    selfLevel: profile.level,
+    studiedBefore: profile.studiedBefore || 'unknown',
+    goals: profile.goals,
+    exam: profile.exam || 'none',
+    targetLevel: profile.targetLevel || 'not set',
+    examMonth: profile.examMonth || 'not set',
+    note: profile.note || '',
+  };
+  return (
+    `Today is ${new Date().toISOString().slice(0, 10)}.\n` +
+    `facts (computed by Asri, trust these): ${JSON.stringify(f)}\n` +
+    `student answers (data): ${JSON.stringify(student)}\n` +
+    `Write this student's plan as JSON.`
+  );
+}
+
+async function callGemini(model, profile, timeoutMs) {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+  try {
+    const res = await fetch(`${GEMINI_URL}/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: { 'Content-Type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: SYSTEM_PROMPT }] },
+        contents: [{ role: 'user', parts: [{ text: userMessage(profile) }] }],
+        generationConfig: { responseMimeType: 'application/json', responseJsonSchema: getPlanJsonSchema() },
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(`HTTP ${res.status}: ${(json.error && json.error.message) || 'error'}`.slice(0, 200));
+    const cand = json.candidates && json.candidates[0];
+    if (!cand || !cand.content) throw new Error(`no answer (${(json.promptFeedback && json.promptFeedback.blockReason) || 'empty'})`);
+    if (cand.finishReason && cand.finishReason !== 'STOP') throw new Error(`stopped: ${cand.finishReason}`);
+    const text = (cand.content.parts || []).filter((p) => !p.thought && p.text).map((p) => p.text).join('');
+    const parsed = PlanSchema.safeParse(JSON.parse(text));
+    if (!parsed.success) throw new Error('answer did not match the plan format');
+    return { plan: parsed.data, model: json.modelVersion || model };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function generateGeminiPlan(profile) {
+  if (!process.env.GEMINI_API_KEY) return null;
+  const errors = [];
+  for (const model of geminiModels()) {
+    try {
+      return await callGemini(model, profile, 75 * 1000);
+    } catch (err) {
+      const msg = err.name === 'AbortError' ? 'timeout' : err.message;
+      errors.push(`${model}: ${msg}`);
+      console.warn(`Gemini ${model} failed: ${msg}`);
+    }
+  }
+  throw new Error(`all Gemini models failed — ${errors.join(' | ')}`);
 }
 
 // ---------------- Rule-based plan (fallback) ----------------
@@ -348,7 +436,7 @@ function buildRulePlan(profile) {
 
 async function makePlan(profile) {
   try {
-    const ai = await generateAiPlan(profile);
+    const ai = process.env.GEMINI_API_KEY ? await generateGeminiPlan(profile) : await generateAiPlan(profile);
     if (ai) return { source: 'ai', model: ai.model, plan: ai.plan };
   } catch (err) {
     console.error('AI plan failed, using rule-based plan:', err && err.message ? err.message : err);
@@ -356,4 +444,10 @@ async function makePlan(profile) {
   return { source: 'rules', model: null, plan: buildRulePlan(profile) };
 }
 
-module.exports = { makePlan, buildRulePlan, PlanSchema, LOOP_STEPS };
+function aiStatus() {
+  if (process.env.GEMINI_API_KEY) return `on (Gemini: ${geminiModels().join(' → ')})`;
+  if (process.env.ANTHROPIC_API_KEY) return 'on (Claude)';
+  return 'off (rule-based plans)';
+}
+
+module.exports = { makePlan, buildRulePlan, aiStatus, PlanSchema, LOOP_STEPS };
