@@ -105,6 +105,10 @@ body {
   font: 700 24px/1 var(--font-ar);
   padding-bottom: 4px;
 }
+.brand-logo {
+  width: 40px; height: 40px; border-radius: 11px; background: #fff;
+  padding: 2px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); object-fit: contain;
+}
 .brand-text { font-weight: 800; font-size: 22px; letter-spacing: -.02em; }
 .brand-ar { font: 500 18px/1 var(--font-ar); color: #e0b23a; opacity: .95; }
 .lang { display: inline-flex; background: rgba(255,255,255,.12); border-radius: 999px; padding: 3px; }

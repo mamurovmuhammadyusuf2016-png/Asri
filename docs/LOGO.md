@@ -65,3 +65,11 @@ Horizontal logo lockup for "Asri": on the left the word "asri" in a clean modern
 2. **An Arabic speaker must check** every Arabic letter in the final logo.
 3. Check that the name and logo are **free to use**: no other company in education with the same name and a similar logo.
 4. Files we need at the end: SVG + PNG, color / white / black versions, app icon (1024×1024), browser icon (32×32).
+
+---
+
+## ✅ Chosen logo (December 2026)
+
+The original file is `docs/brand/logo-original.png` (1254×1254 PNG). The website uses smaller copies in `public/` (logo-512, logo-192, logo-96, apple-touch-icon, favicon-48).
+
+To do later: redraw it as a vector (SVG) and make a simpler version for very small sizes.
