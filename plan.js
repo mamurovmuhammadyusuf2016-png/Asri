@@ -83,7 +83,7 @@ HOW TO WRITE THE PLAN
 - Start exactly at the starting point given in "facts.startStep" (letters, reading, a1, exam, or test = the student first takes the Asri level test). Do not skip it.
 - Each day of weekOne: the task minutes must add up to facts.dailyMinutes (±2). 2-4 tasks per day. Day 7 is a lighter review day.
 - Tasks must be concrete and small, e.g. "Watch: the letters ا ب ت ث", not "Study Arabic". Put the time only in "minutes", never inside the title.
-- Write Arabic examples with full harakat. Use only correct Arabic.
+- Write Arabic examples with full harakat. Use only correct Arabic. Never mix Arabic and Latin letters inside one word; put a transliteration in brackets instead, e.g. هٰذِهِ (hādhihi).
 - Fit the student's goals: Quran reading → strong reading and tajwid-ready pronunciation basics (do not give religious rulings); speaking → more listening, shadowing and speaking; exam → the exam skills and mock tests.
 - If the student has an exam, place phases so they fit before the exam (facts.weeksUntilExam). If time is too short for the target, say so kindly in "why" and focus on what gives the most points.
 - Never invent official exam details (number of parts, timing, points). Say "in the exam format" instead.
@@ -209,18 +209,29 @@ async function callGemini(model, profile, timeoutMs) {
   }
 }
 
+// A word that mixes Arabic and Latin letters (e.g. "هَذih") is a broken word.
+const MIXED_WORD = /[\u0600-\u06FF][\u064B-\u0652]*[A-Za-z]|[A-Za-z][\u0600-\u06FF]/;
+function hasBrokenWords(plan) {
+  return MIXED_WORD.test(JSON.stringify(plan));
+}
+
 async function generateGeminiPlan(profile) {
   if (!process.env.GEMINI_API_KEY) return null;
   const errors = [];
+  let flawed = null; // keep a plan with broken words only as a last resort
   for (const model of geminiModels()) {
     try {
-      return await callGemini(model, profile, 75 * 1000);
+      const result = await callGemini(model, profile, 75 * 1000);
+      if (!hasBrokenWords(result.plan)) return result;
+      console.warn(`Gemini ${model}: plan has mixed Arabic/Latin words, trying the next model`);
+      if (!flawed) flawed = result;
     } catch (err) {
       const msg = err.name === 'AbortError' ? 'timeout' : err.message;
       errors.push(`${model}: ${msg}`);
       console.warn(`Gemini ${model} failed: ${msg}`);
     }
   }
+  if (flawed) return flawed;
   throw new Error(`all Gemini models failed — ${errors.join(' | ')}`);
 }
 
