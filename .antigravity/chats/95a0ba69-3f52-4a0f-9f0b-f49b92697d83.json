@@ -3,6 +3,19 @@
   "name": "Hello Here in This Project Works",
   "createdAt": "2026-12-02T12:28:16.932Z",
   "filename": "95a0ba69-3f52-4a0f-9f0b-f49b92697d83.json",
-  "geminiStarted": false,
-  "messages": []
+  "geminiStarted": true,
+  "messages": [
+    {
+      "id": "0064266c-73e4-4712-92df-a47f28ec6cc0",
+      "role": "user",
+      "content": "make me a new plan md",
+      "status": "pending",
+      "model": "gemini-4-hydrogen-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-03T02:52:39.249Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
 }
